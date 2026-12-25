@@ -6,10 +6,10 @@ import {
   Check, ChevronDown, CircleHelp, Command, FileText, Home, Inbox,
   LayoutDashboard, LifeBuoy, Plus, Search, Settings2, ShieldCheck,
   Users, Wallet, X, Filter, MoreHorizontal, Clock3, MapPin, Mail,
-  Phone, SlidersHorizontal, Download, CheckCircle2,
+  Phone, SlidersHorizontal, Download, CheckCircle2, Sparkles, Compass, MapPinned, MessageCircle,
 } from 'lucide-react';
 
-type Section = 'Overview' | 'Inbox' | 'Leads' | 'Contacts' | 'Activities' | 'Properties' | 'Projects & inventory' | 'Site visits' | 'Transactions' | 'Documents' | 'Approvals' | 'Settings' | 'Help centre';
+type Section = 'Overview' | 'Inbox' | 'Leads' | 'Contacts' | 'Activities' | 'Properties' | 'Property discovery' | 'Projects & inventory' | 'Site visits' | 'Transactions' | 'Documents' | 'Approvals' | 'Settings' | 'Help centre';
 type RecordItem = { id: number; name: string; detail: string; status: string; owner: string; updated: string };
 
 const navigation = [
@@ -22,6 +22,7 @@ const navigation = [
   ]},
   { label: 'Real estate', items: [
     { name: 'Properties' as Section, icon: Home },
+    { name: 'Property discovery' as Section, icon: Sparkles }, 
     { name: 'Projects & inventory' as Section, icon: Building2 },
     { name: 'Site visits' as Section, icon: CalendarDays },
     { name: 'Transactions' as Section, icon: Wallet },
@@ -89,7 +90,7 @@ const seed: Record<string, RecordItem[]> = {
 
 const titles: Record<Section, string> = {
   Overview: 'Workspace overview', Inbox: 'Inbox', Leads: 'Leads', Contacts: 'Contacts',
-  Activities: 'Activities', Properties: 'Properties', 'Projects & inventory': 'Projects & inventory',
+  Activities: 'Activities', Properties: 'Properties', 'Property discovery': 'Property discovery', 'Projects & inventory': 'Projects & inventory',
   'Site visits': 'Site visits', Transactions: 'Transactions', Documents: 'Documents',
   Approvals: 'Approvals', Settings: 'Workspace settings', 'Help centre': 'Help centre',
 };
@@ -108,6 +109,15 @@ export default function DashboardPage() {
   const [notice, setNotice] = useState('');
   const [records, setRecords] = useState<Record<string, RecordItem[]>>(seed);
   const [filter, setFilter] = useState('All');
+  const [discoveryTab, setDiscoveryTab] = useState<'Describe' | 'Guided search' | 'Explore styles' | 'Location' | 'Budget' | 'Matches'>('Describe');
+  const [discoveryText, setDiscoveryText] = useState('');
+  const [discoveryType, setDiscoveryType] = useState('Buy');
+  const [discoveryKind, setDiscoveryKind] = useState('Apartment');
+  const [discoveryBhk, setDiscoveryBhk] = useState('2 BHK');
+  const [discoveryArea, setDiscoveryArea] = useState('Virar West');
+  const [discoveryBudget, setDiscoveryBudget] = useState('₹70L–₹90L');
+  const [discoveryNearby, setDiscoveryNearby] = useState('Railway station');
+  const [discoveryStyle, setDiscoveryStyle] = useState('Modern');
 
   const rows = useMemo(() => (records[section] ?? []).filter((item) => {
     const matchesQuery = (item.name + ' ' + item.detail + ' ' + item.owner + ' ' + item.status).toLowerCase().includes(query.toLowerCase());
@@ -128,7 +138,7 @@ export default function DashboardPage() {
     setNotice('Record status updated.');
   }
 
-  const isList = section !== 'Overview' && section !== 'Settings' && section !== 'Help centre';
+  const isList = section !== 'Overview' && section !== 'Settings' && section !== 'Help centre' && section !== 'Property discovery';
   const createLabel = section === 'Overview' ? 'Create new' : section === 'Leads' ? 'Add lead' : section === 'Contacts' ? 'Add contact' : section === 'Properties' ? 'Add property' : section === 'Site visits' ? 'Schedule visit' : section === 'Projects & inventory' ? 'Add project' : section === 'Documents' ? 'Add document' : section === 'Transactions' ? 'New transaction' : section === 'Activities' ? 'Add activity' : section === 'Inbox' ? 'New message' : 'Create item';
 
   return (
@@ -152,6 +162,19 @@ export default function DashboardPage() {
           <div className="welcome-row"><div><div className="eyebrow">GODEELS REALTY · WORKSPACE</div><h1>{section === 'Overview' ? 'Good morning, Admin' : titles[section]} <span>✦</span></h1><p>{section === 'Overview' ? 'Here’s what’s happening across your real-estate workspace.' : section === 'Settings' ? 'Manage workspace preferences and configuration.' : section === 'Help centre' ? 'Guidance and support for your workspace.' : 'Review, search and manage your workspace records.'}</p></div>
             {section !== 'Settings' && section !== 'Help centre' && <button className="primary-button" onClick={() => setShowModal(true)}><Plus size={17}/>{createLabel}<ChevronDown size={15}/></button>}
           </div>
+
+          {section === 'Property discovery' && <section className="discovery-workspace">
+            <div className="discovery-intro"><div><div className="eyebrow">GODEELS INTELLIGENCE · PROPERTY DISCOVERY</div><h2>Find the right property, <em>through conversation.</em></h2><p>Describe what you need, explore ideas, and refine one search across every tab.</p></div><div className="discovery-orb"><Sparkles size={28}/></div></div>
+            <div className="discovery-tabs" role="tablist" aria-label="Property discovery tools">{([{name:'Describe',icon:MessageCircle},{name:'Guided search',icon:SlidersHorizontal},{name:'Explore styles',icon:Compass},{name:'Location',icon:MapPinned},{name:'Budget',icon:Wallet},{name:'Matches',icon:Home}] as const).map(({name,icon:TabIcon})=><button key={name} role="tab" aria-selected={discoveryTab===name} className={discoveryTab===name?'discovery-tab active':'discovery-tab'} onClick={()=>setDiscoveryTab(name)}><TabIcon size={15}/>{name}</button>)}</div>
+            <div className="discovery-panel">
+              {discoveryTab==='Describe' && <div className="discovery-two-col"><div className="discovery-copy"><span className="step-kicker">START WITH YOUR IDEA</span><h3>What does your next home look like?</h3><p>Write naturally. Mention the kind of property, neighbourhood, budget, or small details that matter. You don't need to know every filter.</p><div className="prompt-chips"><button onClick={()=>setDiscoveryText('Find a modern 2 BHK near Virar station under ₹80 lakh.')}>2 BHK near station</button><button onClick={()=>setDiscoveryText('Show ready-to-move apartments in Virar West.')}>Ready to move</button><button onClick={()=>setDiscoveryText('Find a spacious home with a balcony and lots of natural light.')}>Bright home with balcony</button></div></div><div className="describe-card"><div className="assistant-line"><span><Sparkles size={16}/></span><div><strong>GoDeels property assistant</strong><small>Tell me what you're looking for</small></div><i>● Online preview</i></div><textarea value={discoveryText} onChange={e=>setDiscoveryText(e.target.value)} placeholder="I'm looking for a spacious 2 BHK in Virar West, preferably near the station. My budget is around ₹75 lakh..."/><div className="describe-footer"><small>Natural language · No personal questions</small><button className="primary-button" onClick={()=>setDiscoveryTab('Guided search')}>Build my search <ArrowUpRight size={15}/></button></div></div></div>}
+              {discoveryTab==='Guided search' && <div className="guided-discovery"><div className="discovery-heading"><span className="step-kicker">YOUR PROPERTY BRIEF</span><h3>Let's shape your search.</h3><p>Change any detail. You can also keep describing things in your own words.</p></div><div className="discovery-fields"><div className="discovery-field"><label>I'm looking to</label><div className="choice-row">{['Buy','Rent','Commercial','Land'].map(v=><button className={discoveryType===v?'selected':''} onClick={()=>setDiscoveryType(v)} key={v}>{v}</button>)}</div></div><div className="discovery-field"><label>Property type</label><div className="choice-row">{['Apartment','Independent house','Villa','Plot'].map(v=><button className={discoveryKind===v?'selected':''} onClick={()=>setDiscoveryKind(v)} key={v}>{v}</button>)}</div></div><div className="discovery-field"><label>How much space?</label><div className="choice-row">{['1 BHK','2 BHK','3 BHK','4+ BHK'].map(v=><button className={discoveryBhk===v?'selected':''} onClick={()=>setDiscoveryBhk(v)} key={v}>{v}</button>)}</div></div><div className="discovery-field"><label>Where should we look?</label><input value={discoveryArea} onChange={e=>setDiscoveryArea(e.target.value)} placeholder="Area, station or landmark"/></div></div><div className="discovery-bottom"><span>All answers stay editable as you move between tabs.</span><button className="primary-button" onClick={()=>setDiscoveryTab('Matches')}>Review search <ArrowUpRight size={15}/></button></div></div>}
+              {discoveryTab==='Explore styles' && <div className="style-discovery"><div className="discovery-heading"><span className="step-kicker">VISUAL INSPIRATION</span><h3>What kind of place feels right?</h3><p>Choose a direction to guide your search. These are style preferences, not property listings.</p></div><div className="style-options">{[{name:'Modern',desc:'Clean lines and open spaces',symbol:'✳'},{name:'Luxury',desc:'Premium finishes and details',symbol:'◇'},{name:'Warm & family-friendly',desc:'Comfortable, practical layouts',symbol:'⌂'},{name:'Green & peaceful',desc:'Balcony, greenery and daylight',symbol:'♧'}].map(item=><button className={discoveryStyle===item.name?'style-option selected':'style-option'} onClick={()=>setDiscoveryStyle(item.name)} key={item.name}><span>{item.symbol}</span><strong>{item.name}</strong><small>{item.desc}</small></button>)}</div></div>}
+              {discoveryTab==='Location' && <div className="guided-discovery"><div className="discovery-heading"><span className="step-kicker">LOCATION INTELLIGENCE</span><h3>Where would you like to wake up?</h3><p>Use an area, station, landmark or neighbourhood. Nearby is a preference, not a forced radius.</p></div><div className="location-search"><MapPinned size={19}/><input value={discoveryArea} onChange={e=>setDiscoveryArea(e.target.value)} placeholder="e.g. Virar West, near the railway station"/></div><label className="field-label">What would you like to be close to?</label><div className="choice-row">{['Railway station','Metro','Schools','Hospitals','Shopping','Highway'].map(v=><button className={discoveryNearby===v?'selected':''} onClick={()=>setDiscoveryNearby(v)} key={v}>{v}</button>)}</div><div className="map-placeholder"><MapPinned size={24}/><strong>Location preview</strong><span>Map and nearby-property coverage will appear here when map search is connected.</span></div></div>}
+              {discoveryTab==='Budget' && <div className="guided-discovery budget-discovery"><div className="discovery-heading"><span className="step-kicker">BUDGET COMFORT ZONE</span><h3>What feels comfortable?</h3><p>Choose a range or enter a custom amount. We won't treat your budget as a personal finance questionnaire.</p></div><div className="budget-options">{['Under ₹50L','₹50L–₹70L','₹70L–₹90L','₹90L–₹1.2Cr','₹1.2Cr+'].map(v=><button className={discoveryBudget===v?'selected':''} onClick={()=>setDiscoveryBudget(v)} key={v}>{v}</button>)}</div><label className="field-label">Custom budget</label><input value={discoveryBudget} onChange={e=>setDiscoveryBudget(e.target.value)} placeholder="e.g. ₹75 lakh"/></div>}
+              {discoveryTab==='Matches' && <div className="guided-discovery"><div className="discovery-heading"><span className="step-kicker">SEARCH SUMMARY</span><h3>Your property brief is taking shape.</h3><p>Review the criteria before connecting this experience to live inventory.</p></div><div className="brief-grid">{[['Looking to',discoveryType],['Property',discoveryKind+' · '+discoveryBhk],['Location',discoveryArea||'Not specified'],['Nearby',discoveryNearby],['Budget',discoveryBudget],['Style',discoveryStyle]].map(([label,value])=><div className="brief-item" key={label}><small>{label}</small><strong>{value}</strong></div>)}</div><div className="demo-warning"><ShieldCheck size={17}/><span><strong>Preview only.</strong> This CRM currently uses sample records. Live property matching will be enabled when the inventory API is connected.</span></div><button className="secondary-button" onClick={()=>setDiscoveryTab('Describe')}>Back to description</button></div>}
+            </div><div className="discovery-footnote"><Sparkles size={14}/> One search, multiple ways to refine it. Your selections stay in place as you switch tabs.</div>
+          </section>}
 
           {section === 'Overview' && <>
             <div className="section-heading"><div><h2>Workspace overview</h2><p>Your business at a glance · Sample interface data</p></div><button className="date-filter" onClick={() => setNotice('Showing the last 30 days in this sample dashboard.')}><CalendarDays size={15}/> Last 30 days <ChevronDown size={14}/></button></div>

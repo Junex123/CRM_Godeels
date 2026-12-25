@@ -239,3 +239,23 @@ h1,h2,h3,.brand strong,.metric-value{font-family:var(--font-space-grotesk),var(-
 .market-result .finance-result-row{width:100%}
 @media(max-width:900px){.match-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.match-grid,.finance-inputs,.market-input-grid{grid-template-columns:1fr}.match-toolbar{align-items:flex-start;flex-direction:column}.finance-results>strong,.market-result>strong{font-size:25px}}
+
+
+/* MapLibre property discovery map */
+.property-map-card{margin-top:22px;background:#fff;border:1px solid #e8eaf0;border-radius:12px;overflow:hidden}
+.property-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid #eef0f4}
+.property-map-heading strong,.property-map-heading span{display:block}
+.property-map-heading strong{font-size:12px;color:#303647}
+.property-map-heading div>span{font-size:9px;color:#9298a7;margin-top:4px}
+.map-provider-tag{font-size:9px;color:#687184;background:#f4f6fa;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.property-map-canvas{height:390px;width:100%;background:#edf1f0}
+.property-map-canvas .maplibregl-canvas{outline:0}
+.property-map-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:11px 16px;color:#737b8b;font-size:9px}
+.property-map-legend span{display:flex;align-items:center;gap:6px}
+.property-map-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.available-dot{background:#2f8068}.hold-dot{background:#b17b3e}
+.property-map-legend small{margin-left:auto;color:#9298a7}
+.map-error{margin:0;padding:8px 15px;color:#9a583e;background:#fff7f2;font-size:10px}
+.godeels-map-popup{display:flex;flex-direction:column;gap:5px;min-width:150px;font-family:Inter,system-ui,sans-serif;color:#303647}
+.godeels-map-popup strong{font-size:12px}.godeels-map-popup span,.godeels-map-popup small{font-size:10px;color:#737b8b}.godeels-map-popup b{font-size:12px;color:#287a5c}
+@media(max-width:760px){.property-map-canvas{height:310px}.property-map-heading{align-items:flex-start;flex-direction:column}.property-map-legend small{margin-left:0;width:100%}}

@@ -202,3 +202,40 @@ h1,h2,h3,.brand strong,.metric-value{font-family:var(--font-space-grotesk),var(-
 .discovery-footnote svg{color:#d65d47}
 @media(max-width:900px){.discovery-two-col{grid-template-columns:1fr}.discovery-fields{grid-template-columns:1fr 1fr}.style-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.discovery-intro{padding:23px}.discovery-orb{width:52px;height:52px;border-radius:16px}.discovery-panel{padding:18px}.discovery-fields,.brief-grid{grid-template-columns:1fr 1fr}.budget-options{grid-template-columns:1fr 1fr}.style-options{grid-template-columns:1fr 1fr}.discovery-copy h3,.discovery-heading h3{font-size:22px}.describe-footer{align-items:flex-start;flex-direction:column}.discovery-bottom{align-items:flex-start;flex-direction:column}}
+
+
+/* Property matches, affordability and locality benchmark tools */
+.match-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;color:#7b827f;font-size:10px}
+.match-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 20px}
+.match-card{overflow:hidden;border:1px solid #e8e3da;border-radius:11px;background:#fffefa}
+.match-card-top{display:flex;align-items:center;justify-content:space-between;padding:12px 13px}
+.match-label{font-size:8px;font-weight:800;letter-spacing:.9px;color:#b65a45}
+.match-art{display:flex;min-height:112px;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#f7f1e8,#e8eee7);color:#6e8275}
+.match-art span{font-size:9px;color:#7b827f}
+.match-card-body{padding:14px}
+.match-card-body>small{font-size:9px;color:#7b827f}
+.match-card-body h4{margin:6px 0;font-size:14px;color:#202a30}
+.match-card-body>strong{font-family:var(--font-space-grotesk),sans-serif;font-size:18px;color:#202a30}
+.match-meta{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;color:#7b827f;font-size:9px}
+.match-card-body .secondary-button{display:flex;align-items:center;gap:6px}
+.finance-layout{display:flex;flex-direction:column;gap:20px}
+.finance-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.finance-inputs{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.finance-inputs label,.market-input-grid label{display:flex;flex-direction:column;gap:7px;color:#59635e;font-size:10px;font-weight:700}
+.finance-inputs input,.market-input-grid input{width:100%;height:39px;padding:0 10px;border:1px solid #e8e3da;border-radius:7px;background:#fffefa;color:#202a30;font:11px var(--font-geist-sans),sans-serif;outline:none}
+.finance-inputs input:focus,.market-input-grid input:focus{border-color:#ed9a89;box-shadow:0 0 0 3px #ed634b13}
+.finance-inputs label small{font-size:8px;line-height:1.5;font-weight:400;color:#858b87}
+.finance-results,.market-result{padding:20px;border:1px solid #e8e3da;border-radius:11px;background:#fcfaf6}
+.finance-results>small,.finance-results>strong,.finance-results>.step-kicker{display:block}
+.finance-results>small{margin-top:14px;color:#7b827f;font-size:10px}
+.finance-results>strong{margin:4px 0 17px;font:700 30px var(--font-space-grotesk),sans-serif;color:#1d382d}
+.finance-result-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e9e5dd;color:#7b827f;font-size:9px}
+.finance-result-row b{color:#202a30;text-align:right;font-size:10px}
+.finance-results>p{margin:14px 0 0;color:#858b87;font-size:9px;line-height:1.6}
+.market-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.market-result{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
+.market-result>span{font-size:10px;color:#7b827f}
+.market-result>strong{font:700 28px var(--font-space-grotesk),sans-serif;color:#1d382d}
+.market-result .finance-result-row{width:100%}
+@media(max-width:900px){.match-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.match-grid,.finance-inputs,.market-input-grid{grid-template-columns:1fr}.match-toolbar{align-items:flex-start;flex-direction:column}.finance-results>strong,.market-result>strong{font-size:25px}}

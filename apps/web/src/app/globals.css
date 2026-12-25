@@ -63,3 +63,80 @@
 .secondary-button{padding:9px 13px;border:1px solid #e5e8ef;border-radius:7px;background:#fff;color:#62697a;font-size:10px}
 @media(max-width:900px){.record-head,.record-row{grid-template-columns:minmax(180px,2fr) minmax(100px,1fr) 40px}.record-head span:nth-child(3),.record-head span:nth-child(4),.record-row>.record-owner,.record-row>.record-updated{display:none}.help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.records-toolbar{align-items:flex-start;flex-direction:column}.record-tools{width:100%}.inline-search{flex:1}.inline-search input{width:100%;min-width:0}.record-head,.record-row{padding:12px}.record-head,.record-row{grid-template-columns:minmax(130px,1fr) 90px 34px;gap:7px}.record-head span:nth-child(4),.record-row>.record-updated{display:none}.help-grid{grid-template-columns:1fr}.global-search{width:160px}.settings-row{align-items:flex-start;flex-direction:column}.settings-row input:not([type=checkbox]),.settings-row select{width:100%}}
+
+
+/* GoDeels marketplace visual identity: warm editorial neutrals, deep forest/ink, coral accent */
+:root{--bg:#f5f3ee;--surface:#fffefa;--ink:#202a30;--muted:#7b827f;--line:#e8e3da;--blue:#ed634b;--nav:#101820;--nav-muted:#c2c8c8;--accent:#ed634b;--forest:#1d382d}
+html,body{background:#f5f3ee;color:#202a30;font-family:var(--font-geist-sans),Arial,sans-serif}
+h1,h2,h3,.brand strong,.metric-value{font-family:var(--font-space-grotesk),var(--font-geist-sans),sans-serif;letter-spacing:-.035em}
+.sidebar{background:#101820;color:#fff}
+.brand-mark{background:#ed634b;color:#fff;box-shadow:0 8px 24px #ed634b35}
+.brand span,.nav-label{color:#9da8a5}
+.workspace-switch{background:#17232d;border-color:#34434a}
+.workspace-avatar{background:#f9e8e3;color:#c94e39}
+.nav-item{color:#c2c8c8}
+.nav-item:hover{background:#1a2a31;color:#fff}
+.nav-item.active{background:#263b34;color:#fff}
+.nav-item.active svg{color:#ff806a}
+.nav-item small{background:#293a3e;color:#e1e7e4}
+.sidebar-bottom,.profile{border-color:#34434a}
+.topbar{background:#fffefa;border-color:#e8e3da}
+.breadcrumbs strong{color:#202a30}
+.search-trigger{background:#f8f6f1;border-color:#e8e3da;color:#7b827f}
+.search-trigger kbd{border-color:#ded9d0}
+.icon-button{color:#65706b}
+.icon-button i{background:#ed634b}
+.top-avatar,.profile-avatar{background:#f9e8e3;color:#a84c3b}
+.page-content{color:#202a30}
+.eyebrow{color:#ed634b}
+.welcome-row h1{font-weight:650}
+.welcome-row h1 span{color:#ed634b}
+.welcome-row p,.section-heading p,.panel-heading p{color:#7b827f}
+.primary-button{background:#ed634b;box-shadow:0 8px 22px #ed634b25;color:white}
+.primary-button:hover{background:#d94f39}
+.date-filter,.quiet-button{border-color:#e8e3da;background:#fffefa;color:#59635e}
+.metric-card,.panel{background:#fffefa;border-color:#e8e3da}
+.metric-top{color:#737b79}
+.metric-dot{background:#ed806d}
+.metric-value{color:#202a30}
+.metric-foot{color:#858b87}
+.positive{color:#43876a}
+.negative{color:#c56c57}
+.pipeline-bars div{background:linear-gradient(180deg,#ed806d,#f8d9d1)}
+.pipeline-bars div:nth-child(n+4){background:linear-gradient(180deg,#789785,#d9e5dc)}
+.legend-blue{background:#ed806d}.legend-violet{background:#789785}
+.pipeline-labels,.pipeline-legend{color:#858b87}
+.focus-item{border-color:#efede8}
+.focus-icon.amber{background:#fbf0df;color:#bd8734}
+.focus-icon.violet{background:#e9eee9;color:#52735e}
+.focus-icon.green{background:#e8f2eb;color:#43876a}
+.focus-icon.blue{background:#f9e8e3;color:#d65d47}
+.focus-count{background:#f3f1eb;color:#59635e}
+.activity-row{border-color:#efede8}
+.activity-copy{color:#737b79}
+.activity-copy strong{color:#202a30}
+.activity-copy b{color:#59635e}
+.lavender{background:#e9eee9;color:#52735e}.peach{background:#f9e8e3;color:#b75a45}.mint{background:#e8f2eb;color:#43876a}.blue{background:#edf0eb;color:#52735e}
+.footer-note{color:#929994}
+.notice-bar{border-color:#dce8dd;background:#eef5ef;color:#386b4e}
+.global-search{background:#fffefa;border-color:#e8e3da;color:#202a30}
+.records-panel,.settings-panel,.help-card{background:#fffefa;border-color:#e8e3da}
+.records-toolbar{border-color:#e8e3da}
+.records-toolbar p,.settings-panel>p,.record-main small,.settings-row small,.help-card small{color:#7b827f}
+.record-head{background:#f8f6f1;color:#858b87}
+.record-row,.table-foot,.settings-row{border-color:#efede8}
+.record-main strong,.settings-row strong,.help-card strong{color:#202a30}
+.status-pill.active,.status-pill.available,.status-pill.qualified,.status-pill.confirmed,.status-pill.verified,.status-pill.completed{background:#e8f2eb;color:#386b4e}
+.status-pill.new,.status-pill.open,.status-pill.pending,.status-pill.pending-verification,.status-pill.awaiting-confirmation{background:#fbf0df;color:#9a702d}
+.status-pill.negotiation,.status-pill.in-progress,.status-pill.scheduled,.status-pill.partner{background:#f9e8e3;color:#b75a45}
+.row-action{background:#f9e8e3;color:#c95741}
+.help-card>span{background:#f9e8e3;color:#d65d47}
+.help-card:hover{background:#fffaf6}
+.settings-row input:not([type=checkbox]),.settings-row select,.inline-search,.filter-select,.tool-button{border-color:#e8e3da;background:#fffefa}
+.settings-row input[type=checkbox]{accent-color:#ed634b}
+.create-modal{background:#fffefa}
+.create-modal>label{color:#59635e}
+.create-modal>label input{border-color:#e8e3da;background:#fffefa;color:#202a30}
+.secondary-button{border-color:#e8e3da;background:#fffefa;color:#59635e}
+::selection{background:#ed634b45;color:#202a30}
+@media(prefers-reduced-motion:no-preference){.nav-item,.primary-button,.help-card,.focus-action{transition:background .18s ease,color .18s ease,transform .18s ease}.help-card:hover{transform:translateY(-2px)}}

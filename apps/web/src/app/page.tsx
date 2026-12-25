@@ -95,7 +95,7 @@ const titles: Record<Section, string> = {
 };
 
 function MetricCard({ label, value, change, down = false, note }: { label: string; value: string; change: string; down?: boolean; note: string }) {
-  return <article className="metric-card"><div className="metric-top"><span>{label}</span><span className="metric-dot" /></div><div className="metric-value">{value}</div><div className="metric-foot"><span className={down ? 'change negative' : 'change positive'}>{down ? <ArrowDownRight size={14}/> : <ArrowUpRight size={14}/ >}{change}</span><span>{note}</span></div></article>;
+  return <article className="metric-card"><div className="metric-top"><span>{label}</span><span className="metric-dot" /></div><div className="metric-value">{value}</div><div className="metric-foot"><span className={down ? 'change negative' : 'change positive'}>{down ? <ArrowDownRight size={14}/> : <ArrowUpRight size={14} />}{change}</span><span>{note}</span></div></article>;
 }
 
 export default function DashboardPage() {
